@@ -1,0 +1,9 @@
+<h1>{{title}}</h1>
+<ul>
+    {{#each users}}
+    <li>{{this.name}} - {{this.favoriteFood}}
+        {{#if this.isStudent}}
+        (Student)
+        {{/if}}</li>
+    {{/each}}
+</ul>
