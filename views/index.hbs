@@ -1,4 +1,24 @@
-<h1>{{title}}</h1>
+<header>
+    <h1>{{title}}</h1>
+</header>
+
+<div id="form">
+<input id="text" placeholder="Add a new item" />
+<button id="add-item-button">Add</button>
+</div>
+
+<div class="toolbar">
+    <button id="sort">Sort A-Z</button>
+    <button id="clear">Clear All</button>
+</div>
+
+<ul id="list">
+    {{#each items}}
+    <li>{{this.content}}</li>
+    {{/each}}
+</ul>
+
+////////////////////////////////////////////////////////////////////
 <ul>
     {{#each users}}
     <li>{{this.name}} - {{this.favoriteFood}}
@@ -6,4 +26,7 @@
         (Student)
         {{/if}}</li>
     {{/each}}
+
 </ul>
+
+<script src="/javascripts/index.js"></script>
