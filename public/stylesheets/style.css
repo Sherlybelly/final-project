@@ -1,8 +1,137 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+* {
+  box-sizing: border-box;
 }
 
-a {
-  color: #00B7FF;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f7f5f0;
+  color: #292929;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background-color: white;
+  border-bottom: 1px solid #e5e1da;
+}
+
+.navbar h1 {
+  font-size: 30px;
+  margin: 0;
+}
+
+.navbar h1 span {
+  color: #df765f;
+}
+
+.navbar p {
+  color: #777;
+}
+
+main {
+  width: 85%;
+  max-width: 1200px;
+  margin: 50px auto;
+}
+
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.hero h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #777;
+}
+
+#show-search-form {
+  display: flex;
+  max-width: 600px;
+  margin: 30px auto;
+  gap: 10px;
+}
+
+#show-search-input {
+  flex: 1;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#show-search-form button {
+  padding: 15px 25px;
+  background-color: #df765f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#show-search-form button:hover {
+  background-color: #c75e48;
+}
+
+.results-section h2 {
+  margin-bottom: 25px;
+}
+
+.show-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+}
+
+.show-card {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  padding-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.show-card img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background-color: #e5e1da;
+}
+
+.show-card h3 {
+  padding: 0 12px;
+  margin-bottom: 5px;
+}
+
+.show-card p {
+  padding: 0 12px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  main {
+    width: 90%;
+  }
+
+  .hero h2 {
+    font-size: 27px;
+  }
+
+  #show-search-form {
+    flex-direction: column;
+  }
 }

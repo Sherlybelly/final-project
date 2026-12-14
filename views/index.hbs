@@ -1,32 +1,35 @@
-<header>
-    <h1>{{title}}</h1>
+<header class="navbar">
+    <h1>postboxd<span>.</span></h1>
+    <p>Find Shows you like, Rate them and Talk about them!</p>
 </header>
 
-<div id="form">
-<input id="text" placeholder="Add a new item" />
-<button id="add-item-button">Add</button>
-</div>
+<main>
 
-<div class="toolbar">
-    <button id="sort">Sort A-Z</button>
-    <button id="clear">Clear All</button>
-</div>
+    <section class="hero">
+        <h2>What are you watching??</h2>
+        <p>Discover television shows and share your opinions</p>
 
-<ul id="list">
-    {{#each items}}
-    <li>{{this.content}}</li>
-    {{/each}}
-</ul>
+        <form id="show-search-form">
+            <input
+                type="text"
+                id="show-search-input"
+                placeholder="Search for a TV show..."
+                autocomplete="off"
+            >
 
-////////////////////////////////////////////////////////////////////
-<ul>
-    {{#each users}}
-    <li>{{this.name}} - {{this.favoriteFood}}
-        {{#if this.isStudent}}
-        (Student)
-        {{/if}}</li>
-    {{/each}}
+            <button type="submit">Search</button>
+        </form>
 
-</ul>
+        <p id="search-status"></p>
+    </section>
+
+    <section class="results-section">
+        <h2>Search Results</h2>
+
+        <div id="show-results" class="show-grid">
+        </div>
+    </section>
+
+</main>
 
 <script src="/javascripts/index.js"></script>
