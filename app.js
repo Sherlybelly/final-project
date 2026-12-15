@@ -7,13 +7,15 @@ var dotenv = require('dotenv');
 dotenv.config();
 const mongoose = require('mongoose');
 
-mongoose.connect(process.env.MONGO_URL, {dbName: "final-project"})
-.then(function() {
-  console.log("You successfully connected to MongoDB!");
-})
-.catch(function(error) {
-  console.log("Error connecting to MongoDB:");
-});
+mongoose.connect(process.env.MONGO_URL, { dbName: "final-project" })
+  .then(function () {
+    console.log("You successfully connected to MongoDB!");
+  })
+
+  .catch(function (error) {
+    console.log("Error connecting to MongoDB:");
+    console.error(error.message);
+  });
 
 
 
@@ -36,12 +38,12 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
 // catch 404 and forward to error handler
-app.use(function(req, res, next) {
+app.use(function (req, res, next) {
   next(createError(404));
 });
 
 // error handler
-app.use(function(err, req, res, next) {
+app.use(function (err, req, res, next) {
   // set locals, only providing error in development
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
