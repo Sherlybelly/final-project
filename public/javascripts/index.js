@@ -4,7 +4,7 @@ const resultsContainer = document.getElementById('show-results');
 const searchStatus = document.getElementById('search-status');
 
 // Listen for a search
-searchForm.addEventListener('submit', async function(event) {
+searchForm.addEventListener('submit', async function (event) {
 
     event.preventDefault();
 
@@ -39,10 +39,11 @@ searchForm.addEventListener('submit', async function(event) {
         searchStatus.textContent = `Found ${shows.length} shows.`;
 
         // Display each TV show
-        shows.forEach(function(show) {
+        shows.forEach(function (show) {
 
-            const card = document.createElement('div');
+            const card = document.createElement('a');
             card.classList.add('show-card');
+            card.href = `/show/${show.id}`;
 
             const poster = document.createElement('img');
 

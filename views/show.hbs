@@ -1,0 +1,126 @@
+<header class="navbar">
+    <h1><a href="/">postboxd<span>.</span></a></h1>
+    <p>A community of television lovers</p>
+</header>
+
+<main class="show-page">
+
+    <a href="/" class="back-link">← Back to the mailbox</a>
+
+    <!-- TV SHOW INFORMATION -->
+    <section class="show-letter">
+
+        <div class="show-poster">
+            {{#if show.poster}}
+            <img src="{{show.poster}}" alt="{{show.title}} poster">
+            {{else}}
+            <div class="no-poster">No poster available</div>
+            {{/if}}
+        </div>
+
+        <div class="show-information">
+
+            <p class="postal-label">POSTBOXD • OPEN LETTER</p>
+
+            <h1>{{show.title}}</h1>
+
+            <p class="show-date">{{show.firstAirDate}}</p>
+
+            <div class="show-genres">
+                {{#each show.genres}}
+                <span>{{this}}</span>
+                {{/each}}
+            </div>
+
+            <p class="show-description">
+                {{show.overview}}
+            </p>
+
+            <div class="community-rating">
+                <p>COMMUNITY RATING</p>
+                <h2>{{averageRating}} / 5</h2>
+                <span>{{reviewCount}} reviews</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- REVIEW SUBMISSION FORM -->
+    <section class="review-form-section">
+
+        <p class="postal-label">SEND A LETTER</p>
+
+        <h2>What did you think?</h2>
+
+        <p>Leave your rating and share your thoughts anonymously.</p>
+
+        <form id="review-form" data-show-id="{{show.id}}" data-show-title="{{show.title}}"
+            data-genre="{{show.primaryGenre}}">
+
+            <label for="review-rating">Your rating</label>
+
+            <select id="review-rating" required>
+                <option value="">Choose a rating</option>
+                <option value="5">★★★★★ - Something about Lobsters and juice</option>
+                <option value="4">★★★★ - Simply delicious</option>
+                <option value="3">★★★ - It was good</option>
+                <option value="2">★★ - Not for me</option>
+                <option value="1">★ - Pobrecito</option>
+            </select>
+
+            <label for="review-comment">Your review</label>
+
+            <textarea id="review-comment" rows="5" maxlength="1000" placeholder="Write your thoughts about this show..."
+                required></textarea>
+
+            <button type="submit">Send My Review</button>
+
+            <p id="review-status"></p>
+
+        </form>
+
+    </section>
+
+    <!-- COMMUNITY REVIEWS -->
+    <section class="community-reviews">
+
+        <p class="postal-label">DELIVERED MAIL</p>
+
+        <h2>Letters from the community</h2>
+
+        {{#if reviews.length}}
+
+        {{#each reviews}}
+
+        <article class="review-card">
+
+            <div class="review-card-header">
+                <span>Anonymous Viewer</span>
+                <span>{{this.rating}} / 5 ★</span>
+            </div>
+
+            <p>{{this.comment}}</p>
+
+            <small>Received by Postboxd</small>
+
+            <!-- OWNER PASSWORD REQUIRED TO DELETE -->
+            <button type="button" class="delete-review-button" data-entry-id="{{this._id}}">
+                Remove Review
+            </button>
+
+        </article>
+
+        {{/each}}
+
+        {{else}}
+
+        <p>No letters have arrived yet. Be the first to review this show!</p>
+
+        {{/if}}
+
+    </section>
+
+</main>
+
+<script src="/javascripts/show.js"></script>

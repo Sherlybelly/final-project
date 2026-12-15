@@ -1,3 +1,8 @@
+//GENERAL PAGE DESIGN
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+
+
 * {
   box-sizing: border-box;
 }
@@ -5,32 +10,56 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f7f5f0;
-  color: #292929;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #39352f;
+
+  background-color: #f3eee2;
+  background-image:
+    radial-gradient(rgba(100, 75, 45, 0.07) 0.6px, transparent 0.8px),
+    linear-gradient(135deg, #f7f2e8, #eee7d9);
+
+  background-size: 8px 8px, 100% 100%;
 }
+
+
+/* =================================
+   NAVIGATION HEADER
+================================= */
 
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 8%;
-  background-color: white;
-  border-bottom: 1px solid #e5e1da;
+  padding: 22px 8%;
+  background-color: #faf6ed;
+  border-bottom: 2px dashed #d5c8b5;
 }
 
 .navbar h1 {
-  font-size: 30px;
+  font-size: 34px;
   margin: 0;
 }
 
 .navbar h1 span {
-  color: #df765f;
+  color: #a75e4d;
+}
+
+.navbar h1 a {
+  color: #39352f;
+  text-decoration: none;
 }
 
 .navbar p {
-  color: #777;
+  color: #86776a;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
+
+
+/* =================================
+   HOMEPAGE
+================================= */
 
 main {
   width: 85%;
@@ -40,17 +69,37 @@ main {
 
 .hero {
   text-align: center;
-  padding: 50px 20px;
+  padding: 45px 25px;
+  margin-bottom: 50px;
+  background-color: #faf6ed;
+  border: 1px solid #dfd3c1;
+  box-shadow: 3px 4px 12px rgba(70, 55, 35, 0.06);
+}
+
+.hero::before {
+  content: "POSTBOXD • TV CORRESPONDENCE";
+  display: inline-block;
+  padding: 7px 13px;
+  color: #a75e4d;
+  border: 1px dashed #a75e4d;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transform: rotate(-2deg);
 }
 
 .hero h2 {
   font-size: 36px;
-  margin-bottom: 10px;
+  margin: 22px 0 10px;
 }
 
 .hero p {
-  color: #777;
+  color: #817669;
 }
+
+
+/* =================================
+   SEARCH BAR
+================================= */
 
 #show-search-form {
   display: flex;
@@ -61,26 +110,47 @@ main {
 
 #show-search-input {
   flex: 1;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 16px;
+  padding: 16px;
+  background-color: #fffdf7;
+  border: 1px solid #cfc1ad;
+  border-radius: 2px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+#show-search-input:focus {
+  outline: 1px solid #a75e4d;
 }
 
 #show-search-form button {
-  padding: 15px 25px;
-  background-color: #df765f;
-  color: white;
-  border: none;
-  border-radius: 8px;
+  padding: 14px 25px;
+  background-color: #a75e4d;
+  color: #fffaf0;
+  border: 2px dashed #e5c4b7;
+  border-radius: 2px;
+  font-family: Georgia, serif;
   cursor: pointer;
 }
 
 #show-search-form button:hover {
-  background-color: #c75e48;
+  background-color: #854638;
 }
 
+#search-status {
+  color: #a75e4d;
+  font-size: 13px;
+}
+
+
+/* =================================
+   TV SHOW LETTER CARDS
+================================= */
+
 .results-section h2 {
+  font-size: 25px;
+  font-weight: normal;
+  border-bottom: 1px dashed #c7b8a4;
+  padding-bottom: 15px;
   margin-bottom: 25px;
 }
 
@@ -91,40 +161,309 @@ main {
 }
 
 .show-card {
-  background-color: white;
-  border-radius: 10px;
-  overflow: hidden;
-  padding-bottom: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: block;
+  position: relative;
+  padding: 12px;
+  color: inherit;
+  text-decoration: none;
+  background-color: #faf6ed;
+  border: 1px solid #d8cbb8;
+  border-radius: 2px;
+  box-shadow: 2px 4px 9px rgba(70, 55, 35, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+a.show-card {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.show-card::before {
+  content: "POSTBOXD • INCOMING MAIL";
+  display: block;
+  color: #a75e4d;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #d3c5b2;
+}
+
+.show-card:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 4px 8px 15px rgba(70, 55, 35, 0.13);
 }
 
 .show-card img {
-  width: 100%;
   display: block;
+  width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
-  background-color: #e5e1da;
+  background-color: #e8dfd0;
+  border: 5px solid #fffdf7;
+  outline: 1px dashed #c6b69f;
 }
 
 .show-card h3 {
-  padding: 0 12px;
-  margin-bottom: 5px;
+  font-size: 18px;
+  margin: 14px 0 5px;
 }
 
 .show-card p {
-  padding: 0 12px;
-  color: #777;
+  color: #807568;
   font-size: 13px;
   line-height: 1.5;
 }
 
-@media (max-width: 600px) {
+
+/* =================================
+   INDIVIDUAL SHOW PAGE
+================================= */
+
+.show-page {
+  max-width: 1050px;
+  margin: 40px auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #a75e4d;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.show-letter {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 35px;
+  padding: 30px;
+  background: #faf6ed;
+  border: 1px dashed #c6b69f;
+  box-shadow: 3px 5px 12px rgba(70, 55, 35, 0.07);
+}
+
+.show-poster img {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  border: 7px solid #fffdf7;
+  outline: 1px dashed #c6b69f;
+}
+
+.no-poster {
+  padding: 50px 10px;
+  background: #eee7d9;
+  text-align: center;
+}
+
+.show-information h1 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.postal-label {
+  color: #a75e4d;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.show-date {
+  color: #817669;
+}
+
+.show-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.show-genres span {
+  padding: 6px 10px;
+  border: 1px dashed #c6b69f;
+  color: #a75e4d;
+  font-size: 12px;
+}
+
+.show-description {
+  line-height: 1.8;
+  color: #655d52;
+}
+
+
+/* =================================
+   COMMUNITY RATING
+================================= */
+
+.community-rating {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px dashed #c6b69f;
+}
+
+.community-rating p {
+  color: #a75e4d;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.community-rating h2 {
+  font-size: 27px;
+  margin: 5px 0;
+}
+
+.community-rating span {
+  color: #817669;
+  font-size: 13px;
+}
+
+
+/* =================================
+   REVIEW FORM
+================================= */
+
+.review-form-section,
+.community-reviews {
+  margin-top: 35px;
+  padding: 30px;
+  background: #faf6ed;
+  border: 1px dashed #c6b69f;
+  box-shadow: 2px 4px 9px rgba(70, 55, 35, 0.05);
+}
+
+.review-form-section h2,
+.community-reviews h2 {
+  font-size: 26px;
+  margin-top: 10px;
+}
+
+.review-form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+.review-form-section label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.review-form-section select,
+.review-form-section textarea {
+  padding: 13px;
+  background: #fffdf7;
+  border: 1px solid #cfc1ad;
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.review-form-section textarea {
+  resize: vertical;
+}
+
+.review-form-section button {
+  align-self: flex-start;
+  padding: 13px 22px;
+  background: #a75e4d;
+  color: white;
+  border: 2px dashed #e5c4b7;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.review-form-section button:hover {
+  background: #854638;
+}
+
+#review-status {
+  color: #a75e4d;
+  font-size: 14px;
+}
+
+
+/* =================================
+   COMMUNITY REVIEWS
+================================= */
+
+.review-card {
+  margin-top: 18px;
+  padding: 20px;
+  background: #fffdf7;
+  border: 1px dashed #cfc1ad;
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #a75e4d;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.review-card p {
+  line-height: 1.7;
+}
+
+.review-card small {
+  color: #928576;
+}
+
+
+/* =================================
+   OWNER REMOVE REVIEW BUTTON
+================================= */
+
+.delete-review-button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #a75e4d;
+  border: 1px dashed #a75e4d;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.delete-review-button:hover {
+  background: #a75e4d;
+  color: white;
+}
+
+
+/* =================================
+   MOBILE DESIGN
+================================= */
+
+@media (max-width: 650px) {
+
   .navbar {
     padding: 18px 5%;
   }
 
+  .navbar h1 {
+    font-size: 27px;
+  }
+
+  .navbar p {
+    font-size: 9px;
+  }
+
   main {
     width: 90%;
+    margin: 30px auto;
+  }
+
+  .hero {
+    padding: 30px 15px;
   }
 
   .hero h2 {
@@ -134,4 +473,54 @@ main {
   #show-search-form {
     flex-direction: column;
   }
+
+  .show-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .show-letter {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .show-poster img {
+    max-width: 220px;
+  }
+
+  .show-information h1 {
+    font-size: 29px;
+  }
+
+  .review-form-section,
+  .community-reviews {
+    padding: 20px;
+  }
+}
+
+/* CAVEAT HANDWRITTEN FONT */
+
+.hero h2,
+.show-information h1,
+.review-form-section h2,
+.community-reviews h2,
+.review-card p,
+.postal-label {
+    font-family: 'Caveat', cursive !important;
+    font-weight: 600;
+}
+
+/* Make the handwriting more noticeable */
+
+.hero h2 {
+    font-size: 48px;
+}
+
+.show-information h1 {
+    font-size: 44px;
+}
+
+.review-card p {
+    font-size: 25px;
+    font-weight: 500;
 }
