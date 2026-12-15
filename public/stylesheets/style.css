@@ -77,7 +77,7 @@ main {
 }
 
 .hero::before {
-  content: "POSTBOXD • TV CORRESPONDENCE";
+  content: "POSTBOXD • TV SHOWS TO REVIEW";
   display: inline-block;
   padding: 7px 13px;
   color: #a75e4d;
@@ -506,21 +506,21 @@ a.show-card {
 .community-reviews h2,
 .review-card p,
 .postal-label {
-    font-family: 'Caveat', cursive !important;
-    font-weight: 600;
+  font-family: 'Caveat', cursive !important;
+  font-weight: 600;
 }
 
 /* Make the handwriting more noticeable */
 
 .hero h2 {
-    font-size: 48px;
+  font-size: 48px;
 }
 
 .show-information h1 {
-    font-size: 44px;
+  font-size: 44px;
 }
 
 .review-card p {
-    font-size: 25px;
-    font-weight: 500;
+  font-size: 25px;
+  font-weight: 500;
 }
