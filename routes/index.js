@@ -28,7 +28,7 @@ router.get('/', async function (req, res, next) {
 
         res.render('index', {
             title: 'Postboxd',
-            items: items
+            items: items,
             selectedGenre: req.query.genre || '',
             selectedSort: req.query.sort || 'newest'
         });
@@ -196,7 +196,7 @@ router.get('/shows', async function (req, res) {
         const randomPage = Math.floor(Math.random() * 5) + 1; // Random page between 1 and 5
 
         const url = query
-            ? `https://api.themoviedb.org/3/search/tv?query=${encodeURIComponent(query)}&page=${randomPage}`
+            ? `https://api.themoviedb.org/3/search/tv?query=${encodeURIComponent(query)}`
             : `https://api.themoviedb.org/3/tv/popular?page=${randomPage}`;
 
         const response = await fetch(url, {

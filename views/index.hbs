@@ -20,34 +20,46 @@
             <button type="submit">Search</button>
         </form>
 
-        <form action="/" method="GET" id="genre-filter-form">
-            <label for="genre-filter">Filter by Genre:</label>
-            <select id="genre-filter" name="genre" onchange="this.form.submit()">
-                <option value="">All Genres</option>
-                <option value="Drama">Drama</option>
-                <option value="Comedy">Comedy</option>
-                <option value="Action">Action</option>
-            </select>
-        </form>
-
         <p id="search-status"></p>
-    </section>
+        </section>
 
-    <section class="results-section">
-        <h2>Search Results</h2>
+        <section class="results-section"> 
+            <h2 id="results-heading">Discover TV Shows</h2>
+            <div id="show-results" class="show-grid">
+            
+                    </div>
+               </section>
 
-        <div id="show-results" class="show-grid">
-            {{#each items}}
-                <div class="show-item">
-                    <h3>{{this.showTitle}}</h3>
-                    <p>Genre: {{this.genre}}</p>
-                    <p>Rating: {{this.rating}}</p>
-                    <p>Comment: {{this.comment}}</p>
-                </div>
-            {{/each}}
-        </div>
-    </section>
+               <section class="community-reviews">
+                <p class="postal-label">DELIVERED MAIL</p>
+                <h2>Community Reviews</h2>
+                <p>See what others are saying about their favorite shows!</p>
+                <a href="/reviews" class="community-link">View Reviews</a>
 
+                <form action="/reviews" method="GET" class="genre-filter-form">
+                   <label for="genre">Filter by Genre:</label>
+                     <select id="genre-filter" name="genre" onchange="this.form.submit()">
+                          <option value="">All Genres</option>
+                          <option value="">{{#each genres}}</option>
+                          
+                       <label for="sort">Sort by:</label>
+                          <select id="sort-filter" name="sort" onchange="this.form.submit()">
+                              <option value="newest">Newest</option>
+                              <option value="oldest">Oldest</option>
+                              <option value="highest">Highest Rated</option>
+                              <option value="lowest">Lowest Rated</option>
+                          </select>
+                          </form>
+
+                          {{#if reviews.length}}
+                          {{#each items}}
+                            <article class="review-card">
+                                <div class="review-card-header">
+                                    <span>Anonymous Viewer</span>
+                                    <span>{{this.rating}} / 5 ★</span>
+                                </div>
+                                <p>{{this.comment}}</p>
+
+        </section>
 </main>
-
 <script src="/javascripts/index.js"></script>
