@@ -9,10 +9,14 @@ const Items = require('../models/items');
 // HOMEPAGE
 router.get('/', async function (req, res, next) {
     try {
-        const items = await Items.find()
+    const filter = {};
+    if (req.query.genre) {
+    filter.genre = req.query.genre;
+    }
+        const items = await Items.find(filter)
             .sort({ createdAt: -1 })
             .lean();
-
+  
         res.render('index', {
             title: 'Postboxd',
             items: items
