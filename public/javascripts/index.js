@@ -37,29 +37,42 @@ function renderShows(shows) {
             ? show.releaseDate.substring(0, 4)
             : 'Release date unavailable';
 
-        const description = document.createElement('p');
-        description.textContent =
-            show.description || 'No description available.';
 
         card.appendChild(poster);
         card.appendChild(title);
         card.appendChild(year);
-        card.appendChild(description);
+
 
         resultsContainer.appendChild(card);
     });
 }
 
 async function loadShows(query) {
+    const selectedGenre = params.get('genre') || '';
+    const selectedSort = params.get('sort') || '';
+
+    const sortLabels = {
+        newest: 'Newest',
+        oldest: 'Oldest',
+        highest: 'Highest Rated',
+        lowest: 'Lowest Rated'
+    };
+
     searchStatus.textContent = query
         ? 'Searching for shows...'
-        : 'Loading random shows...';
+        : 'Loading shows...';
     resultsContainer.innerHTML = '';
 
     try {
-        const endpoint = query
-            ? `/shows?query=${encodeURIComponent(query)}`
-            : '/shows';
+        let endpoint = '/shows';
+        if (query) {
+            endpoint = `/shows?query=${encodeURIComponent(query)}`;
+        } else if (selectedGenre || selectedSort) {
+            const q = new URLSearchParams();
+            if (selectedGenre) q.set('genre', selectedGenre);
+            if (selectedSort) q.set('sort', selectedSort);
+            endpoint = `/shows?${q.toString()}`;
+        }
 
         const response = await fetch(endpoint);
         const shows = await response.json();
@@ -74,15 +87,19 @@ async function loadShows(query) {
         }
 
         if (resultsHeading) {
-            resultsHeading.textContent = query
-                ? `Search Results for "${query}"`
-                : 'Discover TV Shows';
+            if (query) {
+                resultsHeading.textContent = `Search Results for "${query}"`;
+            } else {
+                const tags = [];
+                if (selectedGenre) tags.push(selectedGenre);
+                if (selectedSort && sortLabels[selectedSort]) tags.push(sortLabels[selectedSort]);
+                resultsHeading.textContent = tags.length
+                    ? `Discover TV Shows — ${tags.join(' • ')}`
+                    : 'Discover TV Shows';
+            }
         }
 
-        searchStatus.textContent = query
-            ? `Found ${shows.length} shows.`
-            : '';
-
+        searchStatus.textContent = query ? `Found ${shows.length} shows.` : '';
         renderShows(shows);
 
     } catch (error) {

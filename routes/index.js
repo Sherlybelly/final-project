@@ -188,16 +188,41 @@ router.delete('/entries/:id', async function (req, res) {
 });
 
 
-// SEARCH TV SHOWS WITH TMDB
+// SEARCH, FILTER & SORT TV SHOWS WITH TMDB
 router.get('/shows', async function (req, res) {
     try {
         const query = req.query.query || '';
+        const genre = req.query.genre || '';
+        const sort = req.query.sort || '';
 
-        const randomPage = Math.floor(Math.random() * 5) + 1; // Random page between 1 and 5
+        const genreIds = {
+            'Drama': 18,
+            'Comedy': 35,
+            'Action & Adventure': 10759,
+            'Animation': 16,
+            'Crime': 80,
+            'Mystery': 9648,
+            'Sci-Fi & Fantasy': 10765
+        };
 
-        const url = query
-            ? `https://api.themoviedb.org/3/search/tv?query=${encodeURIComponent(query)}`
-            : `https://api.themoviedb.org/3/tv/popular?page=${randomPage}`;
+        const sortMap = {
+            'newest': 'first_air_date.desc',
+            'oldest': 'first_air_date.asc',
+            'highest': 'vote_average.desc&vote_count.gte=100',
+            'lowest': 'vote_average.asc&vote_count.gte=50'
+        };
+
+        let url;
+        if (query) {
+            url = `https://api.themoviedb.org/3/search/tv?query=${encodeURIComponent(query)}`;
+        } else if (genre || sort) {
+            const genreParam = genreIds[genre] ? `&with_genres=${genreIds[genre]}` : '';
+            const sortParam = sortMap[sort] || 'popularity.desc';
+            url = `https://api.themoviedb.org/3/discover/tv?sort_by=${sortParam}${genreParam}`;
+        } else {
+            const randomPage = Math.floor(Math.random() * 5) + 1;
+            url = `https://api.themoviedb.org/3/tv/popular?page=${randomPage}`;
+        }
 
         const response = await fetch(url, {
             headers: {
@@ -224,11 +249,12 @@ router.get('/shows', async function (req, res) {
                 rating: show.vote_average
             };
         });
-        if (!query) {
-            shows.sort(() => Math.random() - 0.5); // Shuffle the array for random order
-        }
-        res.json(shows);
 
+        if (!query && !genre && !sort) {
+            shows.sort(() => Math.random() - 0.5);
+        }
+
+        res.json(shows);
     } catch (error) {
         res.status(500).json({ error: 'Something went wrong' });
     }

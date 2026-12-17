@@ -19,24 +19,7 @@
 
             <button type="submit">Search</button>
         </form>
-
-        <p id="search-status"></p>
-        </section>
-
-        <section class="results-section"> 
-            <h2 id="results-heading">Discover TV Shows</h2>
-            <div id="show-results" class="show-grid">
-            
-                    </div>
-               </section>
-
-               <section class="community-reviews">
-                <p class="postal-label">DELIVERED MAIL</p>
-                <h2>Community Reviews</h2>
-                <p>See what others are saying about their favorite shows!</p>
-                <a href="/reviews" class="community-link">View Reviews</a>
-
-                <form action="/reviews" method="GET" class="genre-filter-form">
+<form action="/" method="GET" class="genre-filter-form">
                    <label for="genre">Filter by Genre:</label>
                      <select id="genre-filter" name="genre" onchange="this.form.submit()">
                           <option value="">All Genres</option> 
@@ -56,12 +39,29 @@
                               <option value="lowest">Lowest Rated</option>
                           </select>
                           </form>
+        <p id="search-status"></p>
+        </section>
 
-                          {{#if reviews.length}}
+        <section class="results-section"> 
+            <h2 id="results-heading">Discover TV Shows</h2>
+            <div id="show-results" class="show-grid">
+            
+                    </div>
+               </section>
+
+               <section class="community-reviews">
+                <p class="postal-label">DELIVERED MAIL</p>
+                <h2>Community Reviews</h2>
+                <p>See what others are saying about their favorite shows!</p>
+                
+
+                
+
+                          {{#if items.length}}
                           {{#each items}}
                             <article class="review-card">
                                 <div class="review-card-header">
-                                    <strong><a href="/shows/{{this.showId}}">{{this.showTitle}}</a></strong>
+                                    <strong><a href="/show/{{this.showId}}">{{this.showTitle}}</a></strong>
                                     <span>Anonymous Viewer</span>
                                     <span>{{this.rating}} / 5 ★</span>
                                 </div>
