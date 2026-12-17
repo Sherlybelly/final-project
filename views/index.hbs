@@ -20,7 +20,7 @@
             <button type="submit">Search</button>
         </form>
 
-        <form action="/1" method="GET" id="genre-filter-form">
+        <form action="/" method="GET" id="genre-filter-form">
             <label for="genre-filter">Filter by Genre:</label>
             <select id="genre-filter" name="genre" onchange="this.form.submit()">
                 <option value="">All Genres</option>
@@ -39,8 +39,10 @@
         <div id="show-results" class="show-grid">
             {{#each items}}
                 <div class="show-item">
-                    <h3>{{this.name}}</h3>
-                    <p>{{this.overview}}</p>
+                    <h3>{{this.showTitle}}</h3>
+                    <p>Genre: {{this.genre}}</p>
+                    <p>Rating: {{this.rating}}</p>
+                    <p>Comment: {{this.comment}}</p>
                 </div>
             {{/each}}
         </div>
