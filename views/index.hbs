@@ -39,9 +39,15 @@
                 <form action="/reviews" method="GET" class="genre-filter-form">
                    <label for="genre">Filter by Genre:</label>
                      <select id="genre-filter" name="genre" onchange="this.form.submit()">
-                          <option value="">All Genres</option>
-                          <option value="">{{#each genres}}</option>
-                          
+                          <option value="">All Genres</option> 
+                          <option value="Drama">Drama</option>
+                          <option value="Comedy">Comedy</option>
+                          <option value="Action & Adventure">Action & Adventure</option>
+                          <option value="Animation">Animation</option>
+                          <option value="Crime">Crime</option>
+                          <option value="Sci-Fi & Fantasy">Sci-Fi & Fantasy</option>
+                       </select>
+
                        <label for="sort">Sort by:</label>
                           <select id="sort-filter" name="sort" onchange="this.form.submit()">
                               <option value="newest">Newest</option>
@@ -55,10 +61,17 @@
                           {{#each items}}
                             <article class="review-card">
                                 <div class="review-card-header">
+                                    <strong><a href="/shows/{{this.showId}}">{{this.showTitle}}</a></strong>
                                     <span>Anonymous Viewer</span>
                                     <span>{{this.rating}} / 5 ★</span>
                                 </div>
+                                {{#if this.genre}}<small>Genre: {{this.genre}}</small>{{/if}}
                                 <p>{{this.comment}}</p>
+                                </article>
+                                {{/each}}
+                                {{else}}
+                                <p>No reviews found.</p>
+                                {{/if}} 
 
         </section>
 </main>
