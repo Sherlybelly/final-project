@@ -9,17 +9,28 @@ const Items = require('../models/items');
 // HOMEPAGE
 router.get('/', async function (req, res, next) {
     try {
-    const filter = {};
-    if (req.query.genre) {
-    filter.genre = req.query.genre;
-    }
+        const filter = {};
+        if (req.query.genre) {
+            filter.genre = req.query.genre;
+        }
+
+        let sortOption = { createdAt: -1 };
+        if (req.query.sort === 'oldest') {
+            sortOption = { createdAt: 1 };
+        } else if (req.query.sort === 'highest') {
+            sortOption = { rating: -1 };
+        } else if (req.query.sort === 'lowest') {
+            sortOption = { rating: 1 };
+        }
         const items = await Items.find(filter)
-            .sort({ createdAt: -1 })
+            .sort(sortOption)
             .lean();
-  
+
         res.render('index', {
             title: 'Postboxd',
             items: items
+            selectedGenre: req.query.genre || '',
+            selectedSort: req.query.sort || 'newest'
         });
     } catch (error) {
         next(error);
@@ -182,9 +193,11 @@ router.get('/shows', async function (req, res) {
     try {
         const query = req.query.query || '';
 
+        const randomPage = Math.floor(Math.random() * 5) + 1; // Random page between 1 and 5
+
         const url = query
-            ? `https://api.themoviedb.org/3/search/tv?query=${encodeURIComponent(query)}`
-            : 'https://api.themoviedb.org/3/tv/popular';
+            ? `https://api.themoviedb.org/3/search/tv?query=${encodeURIComponent(query)}&page=${randomPage}`
+            : `https://api.themoviedb.org/3/tv/popular?page=${randomPage}`;
 
         const response = await fetch(url, {
             headers: {
@@ -211,7 +224,9 @@ router.get('/shows', async function (req, res) {
                 rating: show.vote_average
             };
         });
-
+        if (!query) {
+            shows.sort(() => Math.random() - 0.5); // Shuffle the array for random order
+        }
         res.json(shows);
 
     } catch (error) {
