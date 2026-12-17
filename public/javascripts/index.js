@@ -18,7 +18,7 @@ if (sortFilter && params.get('sort')) {
 function renderShows(shows) {
     resultsContainer.innerHTML = '';
 
-    shows.slice(0,8).forEach(function (show) {
+    shows.slice(0,10).forEach(function (show) {
         const card = document.createElement('a');
         card.classList.add('show-card');
         card.href = `/show/${show.id}`;

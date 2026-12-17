@@ -5,74 +5,70 @@
 
 <main>
 
-    <section class="hero">
+    <section id="hero" class="hero">
         <h2>What are you watching?</h2>
         <p>Discover television shows and share your opinions</p>
 
         <form id="show-search-form">
-            <input
-                type="text"
-                id="show-search-input"
-                placeholder="Search for a TV show..."
-                autocomplete="off"
-            >
+            <input type="text" id="show-search-input" placeholder="Search for a TV show..." autocomplete="off">
 
             <button type="submit">Search</button>
         </form>
-<form action="/" method="GET" class="genre-filter-form">
-                   <label for="genre">Filter by Genre:</label>
-                     <select id="genre-filter" name="genre" onchange="this.form.submit()">
-                          <option value="">All Genres</option> 
-                          <option value="Drama">Drama</option>
-                          <option value="Comedy">Comedy</option>
-                          <option value="Action & Adventure">Action & Adventure</option>
-                          <option value="Animation">Animation</option>
-                          <option value="Crime">Crime</option>
-                          <option value="Sci-Fi & Fantasy">Sci-Fi & Fantasy</option>
-                       </select>
+        <form action="/" method="GET" class="genre-filter-form">
+            <label for="genre">Filter by Genre:</label>
+            <select id="genre-filter" name="genre" onchange="this.form.submit()">
+                <option value="">All Genres</option>
+                <option value="Drama">Drama</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Action & Adventure">Action & Adventure</option>
+                <option value="Animation">Animation</option>
+                <option value="Crime">Crime</option>
+                <option value="Sci-Fi & Fantasy">Sci-Fi & Fantasy</option>
+            </select>
 
-                       <label for="sort">Sort by:</label>
-                          <select id="sort-filter" name="sort" onchange="this.form.submit()">
-                              <option value="newest">Newest</option>
-                              <option value="oldest">Oldest</option>
-                              <option value="highest">Highest Rated</option>
-                              <option value="lowest">Lowest Rated</option>
-                          </select>
-                          </form>
-        <p id="search-status"></p>
-        </section>
+            <label for="sort">Sort by:</label>
+            <select id="sort-filter" name="sort" onchange="this.form.submit()">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="highest">Highest Rated</option>
+                <option value="lowest">Lowest Rated</option>
+            </select><p id="search-status"></p><a href="#community-reviews">View Community Reviews</a>
+    </section>
+        </form>
+        
 
-        <section class="results-section"> 
-            <h2 id="results-heading">Discover TV Shows</h2>
-            <div id="show-results" class="show-grid">
-            
-                    </div>
-               </section>
 
-               <section class="community-reviews">
-                <p class="postal-label">DELIVERED MAIL</p>
-                <h2>Community Reviews</h2>
-                <p>See what others are saying about their favorite shows!</p>
-                
+    <section class="results-section">
+        <h2 id="results-heading">Discover TV Shows</h2>
+        <div id="show-results" class="show-grid">
 
-                
+        </div>
+    </section>
 
-                          {{#if items.length}}
-                          {{#each items}}
-                            <article class="review-card">
-                                <div class="review-card-header">
-                                    <strong><a href="/show/{{this.showId}}">{{this.showTitle}}</a></strong>
-                                    <span>Anonymous Viewer</span>
-                                    <span>{{this.rating}} / 5 ★</span>
-                                </div>
-                                {{#if this.genre}}<small>Genre: {{this.genre}}</small>{{/if}}
-                                <p>{{this.comment}}</p>
-                                </article>
-                                {{/each}}
-                                {{else}}
-                                <p>No reviews found.</p>
-                                {{/if}} 
+    <section id="community-reviews" class="community-reviews">
+        <p class="postal-label">DELIVERED MAIL</p>
+        <h2>Community Reviews  <a href="#hero">Go back to top?</a></h2>
+        <p>See what others are saying about their favorite shows!</p>
 
-        </section>
+
+
+
+        {{#if items.length}}
+        {{#each items}}
+        <article class="review-card">
+            <div class="review-card-header">
+                <strong><a href="/show/{{this.showId}}">{{this.showTitle}}</a></strong>
+                <span>Anonymous Viewer</span>
+                <span>{{this.rating}} / 5 ★</span>
+            </div>
+            {{#if this.genre}}<small>Genre: {{this.genre}}</small>{{/if}}
+            <p>{{this.comment}}</p>
+        </article>
+        {{/each}}
+        {{else}}
+        <p>No reviews found.</p>
+        {{/if}}
+
+    </section>
 </main>
 <script src="/javascripts/index.js"></script>
